@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Portfolio | Vương Xuân Thị Bích Lan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- THIẾT LẬP CHUNG (GAM MÀU XANH DƯƠNG PASTEL) --- */
+        :root {
+            --bg-ocean: #e0f2fe; /* Xanh biển cực nhạt */
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --accent-blue: #7dd3fc; /* Xanh pastel nổi bật */
+            --coral-pink: #fda4af; /* Màu san hô pastel trang trí */
+            --sand-yellow: #fef08a; /* Màu cát biển nhạt */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg-ocean) 0%, #bae6fd 100%);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            color: #0369a1;
+        }
+
+        /* --- HOẠT ẢNH NỀN ĐẠI DƯƠNG (BONG BÓNG & CÁ) --- */
+        .ocean-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            bottom: -50px;
+            animation: floatUp 12s infinite linear;
+        }
+        .bubble:nth-child(1) { left: 10%; width: 30px; height: 30px; animation-duration: 8s; }
+        .bubble:nth-child(2) { left: 30%; width: 15px; height: 15px; animation-duration: 12s; animation-delay: 2s; }
+        .bubble:nth-child(3) { left: 55%; width: 25px; height: 25px; animation-duration: 10s; animation-delay: 4s; }
+        .bubble:nth-child(4) { left: 75%; width: 20px; height: 20px; animation-duration: 14s; animation-delay: 1s; }
+        .bubble:nth-child(5) { left: 90%; width: 35px; height: 35px; animation-duration: 9s; animation-delay: 5s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        .cute-fish {
+            position: absolute;
+            top: 25%;
+            left: -100px;
+            font-size: 2rem;
+            color: var(--coral-pink);
+            animation: fishSwim 22s infinite linear;
+        }
+        .cute-fish2 {
+            position: absolute;
+            top: 65%;
+            right: -100px;
+            font-size: 1.5rem;
+            color: #fdba74;
+            animation: fishSwimBack 28s infinite linear;
+        }
+
+        @keyframes fishSwim {
+            0% { left: -100px; transform: scaleX(1); }
+            45% { left: 100vw; transform: scaleX(1); }
+            50% { left: 100vw; transform: scaleX(-1); }
+            95% { left: -100px; transform: scaleX(-1); }
+            100% { left: -100px; transform: scaleX(1); }
+        }
+        @keyframes fishSwimBack {
+            0% { right: -100px; transform: scaleX(1); }
+            100% { right: 100vw; transform: scaleX(1); }
+        }
+
+        /* --- THANH ĐIỀU HƯỚNG (NAVBAR) --- */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            z-index: 100;
+            border-bottom: 3px dashed var(--accent-blue);
+        }
+
+        nav .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        /* --- CONTAINER CHÍNH --- */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: var(--bg-card);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(3, 105, 161, 0.08);
+            border: 4px solid #fff;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* --- PHẦN 1: GIỚI THIỆU BẢN THÂN --- */
+        .intro-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .intro-avatar {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .avatar-holder {
+            width: 200px;
+            height: 200px;
+            background: var(--accent-blue);
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+            margin: 0 auto;
+            animation: morph 6s infinite ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .avatar-holder i {
+            font-size: 4.5rem;
+            color: white;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+            50% { border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%; }
+        }
+
+        .intro-text p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .badge-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .badge {
+            background: var(--bg-ocean);
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #0369a1;
+            border: 1px solid var(--accent-blue);
+        }
+
+        /* --- PHẦN 2: TỔNG HỢP DỰ ÁN CÓ XEM TRỰC TIẾP --- */
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-item {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 30px;
+            border-top: 6px solid var(--accent-blue);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            box-shadow: 0 8px 25px rgba(3, 105, 161, 0.08);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .project-header h3 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .week-tag {
+            background: var(--coral-pink);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .project-content-wrapper p {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .skill-learned {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 15px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .skill-learned h4 {
+            color: #166534;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-learned p {
+            font-size: 0.95rem;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        /* KHUNG XEM TRƯỚC TÀI LIỆU INTERACTIVE */
+        .document-preview-box {
+            position: relative;
+            background: #edf2f7;
+            border-radius: 16px;
+            padding: 8px;
+            border: 2px dashed var(--accent-blue);
+            margin-top: 15px;
+        }
+
+        .document-preview-box h4 {
+            font-size: 0.95rem;
+            color: #0284c7;
+            margin: 5px 0 10px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .doc-iframe-container {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .doc-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- PHẦN 3: TỔNG KẾT --- */
+        .summary-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px dashed #93c5fd;
+        }
+
+        .summary-box ul {
+            list-style-position: inside;
+            margin-top: 15px;
+        }
+
+        .summary-box li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        /* --- FOOTER CHÍNH XÁC --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #0c4a6e;
+            color: white;
+            margin-top: 50px;
+            font-size: 1rem;
+            border-top: 5px dashed var(--sand-yellow);
+        }
+
+        footer i {
+            color: var(--coral-pink);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; }
+            section { padding: 25px; }
+            .doc-iframe-container { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ocean-animation">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="cute-fish"><i class="fa-solid fa-fish-fins"></i></div>
+        <div class="cute-fish2"><i class="fa-solid fa-fish"></i></div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-shrimp" style="color: var(--coral-pink);"></i> Lan's Portfolio
+        </div>
+        <ul>
+            <li><a href="#about">Giới Thiệu</a></li>
+            <li><a href="#projects">Dự Án</a></li>
+            <li><a href="#summary">Tổng Kết</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section id="about">
+            <h2 class="section-title"><i class="fa-solid fa-starfish" style="color: #f59e0b;"></i> Giới Thiệu Bản Thân</h2>
+            <div class="intro-container">
+                <div class="intro-avatar">
+                    <div class="avatar-holder">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <h3 style="margin-top: 15px;">Bích Lan ✨</h3>
+                    <p style="font-size: 0.9rem; color: #64748b;">MSV: 25090837</p>
+                </div>
+                
+                <div class="intro-text">
+                    <p>Xin chào! Mình là <strong>Vương Xuân Thị Bích Lan</strong>, hiện đang học ngành <strong>Quản lý giải trí và sự kiện</strong> tại <strong>Trường Khoa học liên ngành và Nghệ thuật</strong>.</p>
+                    <p>Chào mừng bạn đến với Digital Portfolio của mình – nơi bạn có thể chủ động theo dõi và lướt đọc trực tiếp các bài làm nghiên cứu, thực hành công nghệ số của mình ngay tại chỗ mà không cần chuyển tiếp trang.</p>
+                    
+                    <h4 style="color: #0284c7; margin: 15px 0 5px 0;"><i class="fa-solid fa-heart" style="color: var(--coral-pink);"></i> Sở thích cá nhân:</h4>
+                    <div class="badge-list">
+                        <span class="badge"><i class="fa-solid fa-palette"></i> Vẽ tranh</span>
+                        <span class="badge"><i class="fa-solid fa-music"></i> Nghe nhạc</span>
+                        <span class="badge"><i class="fa-solid fa-language"></i> Học tiếng Trung Quốc</span>
+                    </div>
+
+                    <h4 style="color: #0284c7; margin: 20px 0 5px 0;"><i class="fa-solid fa-bullseye" style="color: #ef4444;"></i> Mục tiêu lớn của mình:</h4>
+                    <p style="font-size: 1rem; padding-left: 10px; border-left: 3px solid var(--accent-blue); line-height: 1.7;">
+                        🎯 Đạt danh hiệu <strong>GPA Giỏi - Xuất sắc</strong> toàn khóa học.<br>
+                        🎯 Sở hữu năng lực song ngữ toàn diện: Chứng chỉ <strong>TOEIC</strong> (Tiếng Anh) và <strong>HSK 5-6</strong> (Tiếng Trung Quốc).<br>
+                        🎯 Làm chủ công nghệ để tối ưu hóa hiệu suất, tích lũy kinh nghiệm thực tế sớm để đi làm tự chủ kinh tế giúp đỡ bố mẹ.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="projects">
+            <h2 class="section-title"><i class="fa-solid fa-anchor" style="color: #0284c7;"></i> Nội Dung Bài Học & Dự Án</h2>
+            <p style="text-align: center; margin-bottom: 35px; color: #64748b;">Hệ thống hóa kiến thức. Bạn có thể tương tác, lướt đọc và cuộn xem toàn bộ file tài liệu Word gốc ngay bên trong khung dưới đây:</p>
+            
+            <div class="project-list">
+                
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3><i class="fa-solid fa-folder-open" style="color: #eab308;"></i> Thao tác cơ bản với tệp tin và thư mục</h3>
+                        <span class="week-tag">Bài số 1</span>
+                    </div>
+                    <div class="project-content-wrapper">
+                        <p><strong>Nội dung bài học:</strong> Nghiên cứu hệ thống lưu trữ dữ liệu khoa học trên ổ đĩa máy tính cục bộ và nền tảng đám mây (Cloud). Nắm vững tư duy thiết lập cấu trúc cây thư mục logic, cách tối ưu hóa không gian lưu trữ tài nguyên số và tuân thủ tuyệt đối các quy tắc đặt tên file chuẩn mực (không dấu, sử dụng dấu gạch nối, định dạng ngày tháng phân loại).</p>
+                        
+                        <div class="skill-learned">
+                            <h4><i class="fa-solid fa-circle-check"></i> Kỹ năng ứng dụng cho ngành Sự kiện:</h4>
+                            <p><strong>Tư duy tổ chức thông tin chuyên nghiệp:</strong> Giúp sắp xếp, phân loại và quản lý ngăn nắp hàng trăm kịch bản chương trình, hồ sơ kỹ thuật âm thanh/ánh sáng, hợp đồng pháp lý với các nhà cung ứng mà không lo bị thất lạc hay lầm lẫn dữ liệu sát giờ G.</p>
+                        </div>
+
+                        <div class="document-preview-box">
+                            <h4><i class="fa-regular fa-file-word"></i> Khung xem nhanh tài liệu Tuần 1:</h4>
+                            <div class="doc-iframe-container">
+                                <iframe src="https://docs.google.com/document/d/1zy3XzrCDPWoMPC-0bO4QUwWeMQkIaUyg/preview" allow="autoplay"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3><i class="fa-solid fa-magnifying-glass" style="color: #3b82f6;"></i> Tìm kiếm và đánh giá thông tin học thuật</h3>
+                        <span class="week-tag">Bài số 2</span>
+                    </div>
+                    <div class="project-content-wrapper">
+                        <p><strong>Nội dung bài học:</strong> Tiếp cận kỹ thuật khai thác dữ liệu số chuyên sâu thông qua công cụ tìm kiếm nâng cao (Advanced Search) và các toán tử thông minh của Google. Thực hành áp dụng bộ tiêu chí CRAAP danh tiếng và bảng đánh giá chi tiết để thẩm định độ tin cậy, tính cập nhật, bản quyền chính thống của các nguồn tài liệu khoa học.</p>
+                        
+                        <div class="skill-learned">
+                            <h4><i class="fa-solid fa-circle-check"></i> Kỹ năng ứng dụng cho ngành Sự kiện:</h4>
+                            <p><strong>Nghiên cứu thị trường & Đánh giá đối tác:</strong> Trang bị năng lực tra cứu, chọn lọc số liệu báo cáo thị trường giải trí chính xác, từ đó thẩm định chính xác năng lực pháp lý, độ uy tín và hồ sơ năng lực của các nhà cung ứng thiết bị hay các nhà tài trợ thương hiệu.</p>
+                        </div>
+
+                        <div class="document-preview-box">
+                            <h4><i class="fa-regular fa-file-word"></i> Khung xem nhanh tài liệu Tuần 2:</h4>
+                            <div class="doc-iframe-container">
+                                <iframe src="https://docs.google.com/document/d/1AE-8UTGd62ors8MKf-f4WJ5vV5uApJa4/preview" allow="autoplay"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3><i class="fa-solid fa-terminal" style="color: #10b981;"></i> Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+                        <span class="week-tag">Bài số 3</span>
+                    </div>
+                    <div class="project-content-wrapper">
+                        <p><strong>Nội dung bài học:</strong> Nghiên cứu phương pháp Kỹ nghệ câu lệnh (Prompt Engineering). Thực hiện các so sánh đối chứng thực nghiệm về chất lượng và độ chính xác của kết quả đầu ra giữa câu lệnh sơ khai ban đầu với câu lệnh cải tiến có cấu trúc chặt chẽ (đầy đủ bối cảnh, vai trò chuyên gia, nhiệm vụ cốt lõi, định dạng mong muốn) khi tương tác với Trí tuệ nhân tạo.</p>
+                        
+                        <div class="skill-learned">
+                            <h4><i class="fa-solid fa-circle-check"></i> Kỹ năng ứng dụng cho ngành Sự kiện:</h4>
+                            <p><strong>Tối ưu hóa hiệu suất sáng tạo (Brainstorming):</strong> Biết cách dùng AI như một trợ lý đắc lực để lên nhanh ý tưởng chủ đề sự kiện (concept), phác thảo khung kịch bản lời dẫn MC chương trình, hoặc lập danh sách dự phòng các rủi ro kỹ thuật phát sinh tại sân khấu.</p>
+                        </div>
+
+                        <div class="document-preview-box">
+                            <h4><i class="fa-regular fa-file-word"></i> Khung xem nhanh tài liệu Tuần 3:</h4>
+                            <div class="doc-iframe-container">
+                                <iframe src="https://docs.google.com/document/d/1-6Mm7JH7YFnnXjPQG_2eQ4J8DkoMoTQ5/preview" allow="autoplay"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3><i class="fa-solid fa-users" style="color: #8b5cf6;"></i> Công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+                        <span class="week-tag">Bài số 4</span>
+                    </div>
+                    <div class="project-content-wrapper">
+                        <p><strong>Nội dung bài học:</strong> Ứng dụng hệ thống giải pháp công nghệ trực tuyến toàn diện để quản trị và làm việc nhóm từ xa. Thực hành chia nhỏ hạng mục công việc, thiết lập sơ đồ tiến độ (Timeline), kiểm soát deadline và phối hợp đồng bộ hóa kho dữ liệu chung theo thời gian thực (Real-time collaboration).</p>
+                        
+                        <div class="skill-learned">
+                            <h4><i class="fa-solid fa-circle-check"></i> Kỹ năng ứng dụng cho ngành Sự kiện:</h4>
+                            <p><strong>Quản trị dự án & Điều phối nhân sự:</strong> Bản chất của tổ chức sự kiện là sự phối hợp của rất nhiều tổ đội chuyên môn. Kỹ năng này giúp người quản lý điều phối nhịp nhàng thông tin giữa ban âm thanh, ánh sáng, hậu cần, đối ngoại mà không lo chồng chéo hay trễ tiến độ.</p>
+                        </div>
+
+                        <div class="document-preview-box">
+                            <h4><i class="fa-regular fa-file-word"></i> Khung xem nhanh tài liệu Tuần 4:</h4>
+                            <div class="doc-iframe-container">
+                                <iframe src="https://docs.google.com/document/d/1uitnOZoXFhLz5pj1TO6xnJSo09W2-3jV/preview" allow="autoplay"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: #ec4899;"></i> Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h3>
+                        <span class="week-tag">Bài số 5</span>
+                    </div>
+                    <div class="project-content-wrapper">
+                        <p><strong>Nội dung bài học:</strong> Khai phá năng lực sáng tạo đột phá của Trí tuệ nhân tạo tạo sinh (Generative AI). Thực hành kết hợp hài hòa gu thẩm mỹ nghệ thuật cá nhân với các công cụ AI thông minh để sản xuất các ấn phẩm truyền thông đa phương tiện, kiến tạo hình ảnh minh họa độc đáo, biên tập văn bản quảng cáo cá nhân hóa.</p>
+                        
+                        <div class="skill-learned">
+                            <h4><i class="fa-solid fa-circle-check"></i> Kỹ năng ứng dụng cho ngành Sự kiện:</h4>
+                            <p><strong>Thiết kế Visual Concept & Moodboard:</strong> Vận dụng trực tiếp năng khiếu hội họa (sở thích vẽ tranh) kết hợp cùng công cụ tạo ảnh AI giúp bạn tự lên thiết kế sơ đồ không gian sự kiện, bảng màu chủ đạo (moodboard) đầy cảm hứng để thuyết phục khách hàng và đối tác.</p>
+                        </div>
+
+                        <div class="document-preview-box">
+                            <h4><i class="fa-regular fa-file-word"></i> Khung xem nhanh tài liệu Tuần 5:</h4>
+                            <div class="doc-iframe-container">
+                                <iframe src="https://docs.google.com/document/d/1VGWG-O98rwM3WGsbbFmEf8nNlr28rLgx/preview" allow="autoplay"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3><i class="fa-solid fa-scale-balanced" style="color: #f97316;"></i> Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
+                        <span class="week-tag">Bài số 6</span>
+                    </div>
+                    <div class="project-content-wrapper">
+                        <p><strong>Nội dung bài học:</strong> Nghiên cứu sâu sắc các khía cạnh đạo đức, pháp lý trong kỷ nguyên công nghệ. Tự đúc kết và xây dựng bộ quy tắc đạo đức công nghệ cá nhân: luôn kiểm chứng đa nguồn dữ liệu nhằm triệt tiêu hiện tượng ảo tưởng của AI (Hallucination), tuân thủ tuyệt đối tính liêm chính học thuật, cam kết không đạo văn và tôn trọng quyền sở hữu trí tuệ.</p>
+                        
+                        <div class="skill-learned">
+                            <h4><i class="fa-solid fa-circle-check"></i> Kỹ năng ứng dụng cho ngành Sự kiện:</h4>
+                            <p><strong>Pháp lý & Bản quyền tác giả sự kiện:</strong> Ý thức rõ tầm quan trọng của việc kiểm soát bản quyền âm nhạc sử dụng trong sự kiện, hình ảnh thương hiệu nghệ sĩ và các ý tưởng sáng tạo độc quyền, giúp loại bỏ hoàn toàn các rủi ro tranh chấp pháp lý làm tổn hại uy tín chương trình.</p>
+                        </div>
+
+                        <div class="document-preview-box">
+                            <h4><i class="fa-regular fa-file-word"></i> Khung xem nhanh tài liệu Tuần 6:</h4>
+                            <div class="doc-iframe-container">
+                                <iframe src="https://docs.google.com/document/d/19W16bwVelEkIjqgwumWKza_uHzyZI2OA/preview" allow="autoplay"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item" style="border-top-color: var(--coral-pink);">
+                    <div class="project-header">
+                        <h3><i class="fa-solid fa-puzzle-piece" style="color: #db2777;"></i> Ứng dụng tổng hợp giải pháp số toàn diện</h3>
+                        <span class="week-tag">Bài mở rộng</span>
+                    </div>
+                    <div class="project-content-wrapper">
+                        <p><strong>Nội dung bài học:</strong> Bài toán tích hợp giải pháp số cuối kỳ mang tính thực tiễn cao. Vận dụng tổng hợp toàn diện từ tư duy quản lý tài nguyên, truy xuất dữ liệu gốc đáng tin cậy, tối ưu hóa câu lệnh tương tác chuyên sâu cho đến việc ứng dụng AI tạo sinh để hoàn thiện các sản phẩm nội dung số một cách đồng bộ và thẩm mỹ nhất.</p>
+                        
+                        <div class="skill-learned">
+                            <h4><i class="fa-solid fa-circle-check"></i> Kỹ năng ứng dụng cho ngành Sự kiện:</h4>
+                            <p><strong>Tư duy giải quyết vấn đề bằng công nghệ:</strong> Năng lực kết chuỗi mọi tài nguyên công nghệ số hiện đại giúp tinh gọn tối đa bộ máy vận hành, nâng cao năng suất cá nhân và gia tăng lợi thế cạnh tranh vượt trội khi bước chân vào môi trường doanh nghiệp thực tế.</p>
+                        </div>
+
+                        <div class="document-preview-box">
+                            <h4><i class="fa-regular fa-file-word"></i> Khung xem nhanh tài liệu Tuần 7:</h4>
+                            <div class="doc-iframe-container">
+                                <iframe src="https://docs.google.com/document/d/1mSKqoKqTK44p2EV9AtBaF3-a-L3c9e3B/preview" allow="autoplay"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section id="summary">
+            <h2 class="section-title"><i class="fa-solid fa-compass" style="color: var(--coral-pink);"></i> Tổng Kết & Nhìn Lại Hành Trình</h2>
+            <div class="summary-box">
+                <p>Qua môn học <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</strong>, mình đã gặt hái được những giá trị vô giá cho sự nghiệp tương lai:</p>
+                <ul>
+                    <li>✨ <strong>Nhận thức công nghệ:</strong> Hiểu rõ cách biến các công cụ AI và nền tảng số thành trợ thủ đắc lực tăng hiệu suất, thay vì lo sợ bị thay thế.</li>
+                    <li>✨ <strong>Tư duy tổ chức:</strong> Nâng cao kỹ năng quản lý thời gian, phối hợp nhóm từ xa – bệ phóng quan trọng cho một nhà Quản lý Sự kiện chuyên nghiệp.</li>
+                    <li>✨ <strong>Bài học cá nhân:</strong> Kiên trì làm bài tập mỗi tuần giúp mình nhận ra công nghệ không khó, chỉ cần có phương pháp tiếp cận đúng đắn.</li>
+                    <li>✨ <strong>Định hướng tiếp theo:</strong> Ứng dụng trọn vẹn tư duy số này vào việc tự học tiếng Anh (TOEIC), tiếng Trung (HSK) và các môn chuyên ngành tiếp theo.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Made with <i class="fa-solid fa-heart"></i> by Vương Xuân Thị Bích Lan | 2026</p>
+        <p style="font-size: 0.85rem; margin-top: 5px; opacity: 0.85; letter-spacing: 0.5px;">Trường Khoa học liên ngành và Nghệ thuật</p>
+    </footer>
+
+</body>
+</html>
